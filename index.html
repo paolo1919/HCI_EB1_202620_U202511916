@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Red Comunitaria Maker | Disponibilidad de Máquinas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- MENÚ IZQUIERDO DE 3 SECCIONES -->
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-icon">RC</div>
+        <div class="brand-text">
+          <h1>Red Comunitaria</h1>
+          <span>Talleres y Reparación</span>
+        </div>
+      </div>
+
+      <p class="nav-label">Secciones del Centro</p>
+      <ul class="nav-menu">
+        <li>
+          <a href="index.html" class="nav-link active">
+            <span class="nav-icon">⚙️</span>
+            <span>Máquinas</span>
+          </a>
+        </li>
+        <li>
+          <a href="segunda_pantalla.html" class="nav-link">
+            <span class="nav-icon">👥</span>
+            <span>Sesiones</span>
+          </a>
+        </li>
+        <li>
+          <a href="tercera_pantalla.html" class="nav-link">
+            <span class="nav-icon">♿</span>
+            <span>Accesibilidad</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <strong>Modos Activos en App:</strong>
+      <div id="sidebar-modes-status" class="active-modes-badges">
+        <span class="mini-badge">Estándar</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL: PANTALLA 1 -->
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h2>Disponibilidad de Máquinas y Uso Rápido</h2>
+        <p>Consulta horarios libres, reserva turnos cortos y retoma proyectos dejados en espera.</p>
+      </div>
+      <span class="user-segment-pill">⏱️ Perfil: Usuarios con tiempo limitado</span>
+    </header>
+
+    <div class="dashboard-grid">
+      <!-- IZQUIERDA: TABLA DE DISPONIBILIDAD DE MÁQUINAS -->
+      <section class="card">
+        <div class="card-title">
+          <span>📋 Estado de Máquinas en Tiempo Real</span>
+          <button class="btn-action btn-action-sm" onclick="pausarActividadActiva()">⏸️ Pausar Mi Turno</button>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Máquina</th>
+                <th>Estado</th>
+                <th>Hora Uso / Término</th>
+                <th>Actividad en Curso / Pausa</th>
+                <th>Horario Libre</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="machines-table-body">
+              <!-- Renderizado dinámico desde script.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- DERECHA: GASTOS APROXIMADOS + ACTIVIDAD PAUSADA -->
+      <div class="right-column">
+        
+        <!-- SECCIÓN DE GASTOS APROXIMADOS -->
+        <section class="card">
+          <div class="card-title">
+            <span>💰 Gastos Aproximados de Actividad</span>
+          </div>
+
+          <div class="form-group">
+            <label for="calc-machine">Selecciona Máquina / Servicio:</label>
+            <select id="calc-machine" class="form-control" onchange="calcularGasto()">
+              <option value="costura" data-rate="3.50" data-mat="4.00">Máquina de Costura Industrial ($3.50/h + hilo/agujas)</option>
+              <option value="cnc" data-rate="8.00" data-mat="12.50">Router CNC Carpintería Digital ($8.00/h + tablero MDF)</option>
+              <option value="laser" data-rate="6.50" data-mat="5.00">Cortadora Láser ($6.50/h + acrílico/madera)</option>
+              <option value="reparacion" data-rate="2.00" data-mat="3.50">Estación de Reparación Electrónica ($2.00/h + estaño/insumos)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="calc-hours">Tiempo estimado (horas):</label>
+            <input type="number" id="calc-hours" class="form-control" value="2" min="0.5" max="8" step="0.5" onchange="calcularGasto()">
+          </div>
+
+          <ul class="expense-list" id="expense-details">
+            <!-- Detalles dinámicos -->
+          </ul>
+
+          <div class="expense-total">
+            <span>Total Estimado:</span>
+            <span id="expense-total-amount">$11.00 USD</span>
+          </div>
+        </section>
+
+        <!-- SECCIÓN DE ACTIVIDAD PAUSADA -->
+        <section class="card">
+          <div class="card-title">
+            <span>⏸️ Actividades Pausadas (En Espera)</span>
+          </div>
+          <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 0.9rem;">
+            Materiales y configuración guardados en casillero temporal del taller.
+          </p>
+
+          <div id="paused-activities-list">
+            <!-- Renderizado dinámico desde script.js -->
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast-notification"></div>
+  <script src="script.js"></script>
+</body>
+</html>

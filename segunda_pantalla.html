@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Red Comunitaria Maker | Sesiones Colectivas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- MENÚ IZQUIERDO DE 3 SECCIONES -->
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-icon">RC</div>
+        <div class="brand-text">
+          <h1>Red Comunitaria</h1>
+          <span>Talleres y Reparación</span>
+        </div>
+      </div>
+
+      <p class="nav-label">Secciones del Centro</p>
+      <ul class="nav-menu">
+        <li>
+          <a href="index.html" class="nav-link">
+            <span class="nav-icon">⚙️</span>
+            <span>Máquinas</span>
+          </a>
+        </li>
+        <li>
+          <a href="segunda_pantalla.html" class="nav-link active">
+            <span class="nav-icon">👥</span>
+            <span>Sesiones</span>
+          </a>
+        </li>
+        <li>
+          <a href="tercera_pantalla.html" class="nav-link">
+            <span class="nav-icon">♿</span>
+            <span>Accesibilidad</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <strong>Modos Activos en App:</strong>
+      <div id="sidebar-modes-status" class="active-modes-badges">
+        <span class="mini-badge">Estándar</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL: PANTALLA 2 -->
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h2>Sesiones Colectivas y Control de Materiales</h2>
+        <p>Información logística para organizadores y participantes de talleres grupales.</p>
+      </div>
+      <span class="user-segment-pill">🤝 Perfil: Organizadores y asistentes colectivos</span>
+    </header>
+
+    <!-- BANNER SUPERIOR: SESIÓN PROGRAMADA + ÚLTIMA ACTUALIZACIÓN -->
+    <section class="session-banner">
+      <div>
+        <h3 id="session-title">Sesión programada para: Viernes 18:00 hrs — Taller Colectivo de Reparación Textil y Carpintería</h3>
+        <p style="color: var(--blue-dark); font-size: 0.92rem;">
+          Organiza: <strong>Comité Vecinal Maker Norte</strong> • Cupos confirmados: <strong>14 / 16 personas</strong>
+        </p>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;">
+        <span class="update-tag" id="last-update-badge">🕒 Última actualización hace 1 hora</span>
+        <select id="session-selector" class="form-control" style="width: auto; font-size: 0.85rem;" onchange="cambiarSesion(this.value)">
+          <option value="0">Sesión Actual: Reparación Textil y Carpintería (18:00)</option>
+          <option value="1">Próxima Sesión: Ensamble Muebles CNC (Sábado 10:00)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- DETALLE DE AULA Y MATERIALES NECESARIOS -->
+    <div class="session-details-grid">
+      
+      <!-- AULA DE LA ACTIVIDAD -->
+      <section class="card aula-box">
+        <div class="card-title">
+          <span>🏫 Aula de la Actividad</span>
+        </div>
+
+        <div class="aula-highlight">
+          <span style="font-size: 0.82rem; color: var(--blue-muted); font-weight: 600;">ESPACIO ASIGNADO</span>
+          <span class="aula-code" id="session-room">Aula Taller B-02</span>
+          <span style="font-size: 0.88rem; color: var(--blue-dark);" id="session-room-desc">Ala Sur — Zona de Mesas Amplias y Costura</span>
+        </div>
+
+        <div style="font-size: 0.9rem; color: var(--text-secondary);">
+          <p><strong>Equipamiento incluido:</strong> 4 mesas de corte, 3 máquinas rectas, tomas trifásicas y extractores.</p>
+          <p style="margin-top: 0.4rem;"><strong>Facilitador técnico:</strong> Carlos Mendoza</p>
+        </div>
+
+        <button class="btn-action" style="margin-top: auto;" onclick="confirmarAsistencia()">
+          ✅ Confirmar Asistencia a Sesión
+        </button>
+      </section>
+
+      <!-- MATERIALES NECESARIOS Y ESTADO DE DISPONIBILIDAD / ESCASEZ -->
+      <section class="card">
+        <div class="card-title">
+          <span>📦 Materiales Necesarios en el Aula</span>
+          <button class="btn-secondary btn-action-sm" onclick="verificarInventario()">🔄 Verificar Stock</button>
+        </div>
+
+        <ul class="materials-list" id="session-materials-list">
+          <!-- Renderizado dinámico desde script.js -->
+        </ul>
+
+        <!-- INDICADOR INFERIOR DE DISPONIBILIDAD O ESCASEZ EN EL AULA -->
+        <div id="stock-alert-container" class="stock-status-box stock-shortage">
+          <!-- Renderizado dinámico -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="toast" class="toast-notification"></div>
+  <script src="script.js"></script>
+</body>
+</html>

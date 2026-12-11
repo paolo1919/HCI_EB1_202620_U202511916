@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Red Comunitaria Maker | Accesibilidad y Glosario</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- MENÚ IZQUIERDO DE 3 SECCIONES -->
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-icon">RC</div>
+        <div class="brand-text">
+          <h1>Red Comunitaria</h1>
+          <span>Talleres y Reparación</span>
+        </div>
+      </div>
+
+      <p class="nav-label">Secciones del Centro</p>
+      <ul class="nav-menu">
+        <li>
+          <a href="index.html" class="nav-link">
+            <span class="nav-icon">⚙️</span>
+            <span>Máquinas</span>
+          </a>
+        </li>
+        <li>
+          <a href="segunda_pantalla.html" class="nav-link">
+            <span class="nav-icon">👥</span>
+            <span>Sesiones</span>
+          </a>
+        </li>
+        <li>
+          <a href="tercera_pantalla.html" class="nav-link active">
+            <span class="nav-icon">♿</span>
+            <span>Accesibilidad</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <strong>Modos Activos en App:</strong>
+      <div id="sidebar-modes-status" class="active-modes-badges">
+        <span class="mini-badge">Estándar</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL: PANTALLA 3 -->
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h2>Accesibilidad y Guía de Apoyo Técnico</h2>
+        <p>Activa o desactiva modos adaptados para operar máquinas con seguridad y autonomía.</p>
+      </div>
+      <span class="user-segment-pill">🧭 Perfil: Orientación y accesibilidad asistida</span>
+    </header>
+
+    <!-- MENÚ DE ACCESIBILIDAD (3 MODOS ENCENDIBLE / APAGABLE) -->
+    <section class="accessibility-grid">
+      
+      <!-- MODO POR VOZ -->
+      <div class="mode-card" id="card-mode-voice">
+        <div>
+          <div class="mode-header">
+            <span class="mode-icon">🎙️</span>
+            <label class="switch" aria-label="Activar o desactivar modo por voz">
+              <input type="checkbox" id="toggle-voice" onchange="toggleAccessibilityMode('voice')">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <h3 style="color: var(--blue-dark); margin-bottom: 0.4rem;">Modo por Voz</h3>
+          <p style="font-size: 0.88rem; color: var(--text-secondary);">
+            Ideal para personas con las <strong>manos sucias u ocupadas</strong> con herramientas, madera o telas. Permite comandos y lectura en voz alta sin tocar la pantalla.
+          </p>
+        </div>
+        <div class="mode-status-text" id="status-voice">Estado: APAGADO</div>
+      </div>
+
+      <!-- MODO VISUAL -->
+      <div class="mode-card" id="card-mode-visual">
+        <div>
+          <div class="mode-header">
+            <span class="mode-icon">👁️</span>
+            <label class="switch" aria-label="Activar o desactivar modo visual">
+              <input type="checkbox" id="toggle-visual" onchange="toggleAccessibilityMode('visual')">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <h3 style="color: var(--blue-dark); margin-bottom: 0.4rem;">Modo Visual</h3>
+          <p style="font-size: 0.88rem; color: var(--text-secondary);">
+            Diseñado para personas con <strong>problemas de audición</strong>. Reemplaza alertas sonoras de máquinas por avisos visuales de alto contraste e indicadores luminosos.
+          </p>
+        </div>
+        <div class="mode-status-text" id="status-visual">Estado: APAGADO</div>
+      </div>
+
+      <!-- MODO ASISTENTE IA PASO A PASO -->
+      <div class="mode-card" id="card-mode-ai">
+        <div>
+          <div class="mode-header">
+            <span class="mode-icon">🤖</span>
+            <label class="switch" aria-label="Activar o desactivar asistente IA">
+              <input type="checkbox" id="toggle-ai" onchange="toggleAccessibilityMode('ai')">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <h3 style="color: var(--blue-dark); margin-bottom: 0.4rem;">Modo Asistente IA</h3>
+          <p style="font-size: 0.88rem; color: var(--text-secondary);">
+            Guía interactiva <strong>paso a paso en cada actividad</strong>: calibración de máquinas, medidas de seguridad y resolución de errores comunes.
+          </p>
+        </div>
+        <div class="mode-status-text" id="status-ai">Estado: APAGADO</div>
+      </div>
+
+    </section>
+
+    <!-- PANEL INTERACTIVO CUANDO SE ENCIENDE ALGÚN MODO -->
+    <section id="live-assist-panel" class="live-assist-panel">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h4 style="color: var(--blue-dark); font-size: 1.05rem;">🧭 Guía Rápida Activa — Paso 1 de 4: Preparación de Seguridad</h4>
+          <p id="ai-step-text" style="font-size: 0.92rem; color: var(--text-primary); margin-top: 0.25rem;">
+            Verifica que el área de corte esté despejada y selecciona el material antes de encender el equipo.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <button class="btn-secondary btn-action-sm" onclick="leerInstruccionVoz()">🔊 Escuchar Paso</button>
+          <button class="btn-action btn-action-sm" onclick="siguientePasoIA()">Siguiente Paso ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE GLOSARIO DE TÉRMINOS TÉCNICOS CON BUSCADOR Y SUGERENCIAS -->
+    <section class="glossary-section">
+      <div class="card-title">
+        <span>📖 Glosario de Términos Técnicos del Taller</span>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--text-secondary);">
+        Busca palabras técnicas de costura, carpintería digital o electrónica para entenderlas de forma sencilla.
+      </p>
+
+      <div class="search-bar-wrapper">
+        <input 
+          type="text" 
+          id="glossary-search" 
+          class="search-input" 
+          placeholder="Escribe un término técnico (ej. CNC, Overlock, Soldadura, Calibración)..."
+          oninput="filtrarGlosario(this.value)"
+        >
+        <button class="btn-action" onclick="filtrarGlosario(document.getElementById('glossary-search').value)">
+          🔍 Buscar
+        </button>
+      </div>
+
+      <!-- SUGERENCIAS DEBAJO DEL BUSCADOR -->
+      <div class="suggestions-row">
+        <span class="suggestions-label">Sugerencias frecuentes:</span>
+        <button class="suggestion-chip" onclick="buscarSugerencia('Router CNC')">Router CNC</button>
+        <button class="suggestion-chip" onclick="buscarSugerencia('Overlock')">Overlock</button>
+        <button class="suggestion-chip" onclick="buscarSugerencia('Multímetro')">Multímetro</button>
+        <button class="suggestion-chip" onclick="buscarSugerencia('Tensión de hilo')">Tensión de hilo</button>
+        <button class="suggestion-chip" onclick="buscarSugerencia('Corte Láser')">Corte Láser</button>
+        <button class="suggestion-chip" onclick="buscarSugerencia('')">Ver todos</button>
+      </div>
+
+      <div class="glossary-results" id="glossary-results">
+        <!-- Renderizado dinámico desde script.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast-notification"></div>
+  <script src="script.js"></script>
+</body>
+</html>
